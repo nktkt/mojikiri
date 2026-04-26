@@ -1,0 +1,23 @@
+[package]
+name = "mojikiri"
+version = "0.1.0"
+edition = "2021"
+description = "Cross-platform mojibake (文字化け) fixer: text files, ZIP filenames, and filesystem names"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+encoding_rs = "0.8"
+chardetng = "0.1"
+unicode-normalization = "0.1"
+zip = { version = "2.2", default-features = false, features = ["deflate", "bzip2"] }
+walkdir = "2.5"
+anyhow = "1"
+thiserror = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
